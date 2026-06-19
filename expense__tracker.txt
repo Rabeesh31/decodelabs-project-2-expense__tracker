@@ -1,0 +1,43 @@
+# ============================================================
+#  DecodeLabs Industrial Training | Batch 2026
+#  Project 2 : Expense Tracker
+#  Student   : Rabeesh R
+# ============================================================
+
+total = 0  # accumulator — must live OUTSIDE the loop
+
+print("=" * 45)
+print("       💸  EXPENSE TRACKER  💸")
+print("       DecodeLabs  |  Batch 2026")
+print("=" * 45)
+print("  Add your expenses one by one.")
+print("  Type  'quit'  when you are done.")
+print("-" * 45)
+
+while True:
+    user_input = input("\n  Enter expense amount : ").strip()
+
+    # ----- kill switch / sentinel value -----
+    if user_input.lower() == "quit":
+        break
+
+    # ----- gatekeeper : defensive coding -----
+    try:
+        expense = float(user_input)
+
+        if expense < 0:
+            print("  ⚠️  Please enter a positive amount.")
+            continue
+
+        total += expense   # accumulator pattern  →  total = total + expense
+        print(f"  ✅  ₹{expense:.2f} added  |  Running Total : ₹{total:.2f}")
+
+    except ValueError:
+        print("  ❌  Invalid input. Please enter a number (e.g. 100, 50.5).")
+
+# ----- output phase -----
+print("\n" + "=" * 45)
+print(f"  📊  TOTAL SPENT  :  ₹{total:.2f}")
+print("=" * 45)
+print("  Session ended. See you next time! 👋")
+print("=" * 45)
